@@ -7,7 +7,7 @@ TypingMind plugin JSON ＋ agent skills — **source of truth**（public；只�
 | 檔案 | 對應 | placeholder | 對應 Edge Function |
 |---|---|---|---|
 | `jarvis-github.json` | Jarvis GitHub plugin v3（15 functions）| `__GH_KEY__` | `github` v3（deployment version 4）|
-| `jarvis-gcal.json` | Jarvis GCal plugin v16（6 functions）| `__GCAL_KEY__` | `gcal` v17 |
+| `jarvis-gcal.json` | Jarvis GCal plugin v17（6 functions，+ recurrence）| `__GCAL_KEY__` | `gcal` v17（deployment version 18）|
 
 ## Skills
 

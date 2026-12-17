@@ -1,11 +1,11 @@
 # AGENTS.md — jarvis-plugins
 
 > Public repo：TypingMind plugin JSON ＋ agent skills。**只放 placeholder，永不放假 key**。
-> last_reviewed: 2026-12-16 · owner: Sir
+> last_reviewed: 2026-12-18 · owner: Sir
 
 ## 內容
 - `jarvis-github.json` — Jarvis GitHub plugin v3（15 functions，`__GH_KEY__`）
-- `jarvis-gcal.json` — Jarvis GCal plugin v16（6 functions，`__GCAL_KEY__`）
+- `jarvis-gcal.json` — Jarvis GCal plugin v17（6 functions，`__GCAL_KEY__`；v17 = + recurrence）
 - `.agents/skills/jarvis-dev/SKILL.md` — 開發工作流 skill
 
 ## NEVER
