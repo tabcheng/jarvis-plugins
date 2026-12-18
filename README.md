@@ -8,6 +8,7 @@ TypingMind plugin JSON ＋ agent skills — **source of truth**（public；只�
 |---|---|---|---|
 | `jarvis-github.json` | Jarvis GitHub plugin v3（15 functions）| `__GH_KEY__` | `github` v3（deployment version 4）|
 | `jarvis-gcal.json` | Jarvis GCal plugin v17（6 functions，+ recurrence）| `__GCAL_KEY__` | `gcal` v17（deployment version 18）|
+| `plugin.json` | 同 `jarvis-gcal.json`（鏡像；TypingMind GitHub URL import 只讀 root `plugin.json`）| `__GCAL_KEY__` | `gcal` v17 |
 
 ## Skills
 
@@ -17,12 +18,21 @@ TypingMind plugin JSON ＋ agent skills — **source of truth**（public；只�
 
 匯入：TypingMind → Skills → Import from GitHub → `https://github.com/tabcheng/jarvis-plugins`
 
-## 用法（Plugins：Load from GitHub）
+## 用法（Plugins：Load from GitHub · JSON Editor）
 
 1. TypingMind → Plugins → 揀 plugin → **JSON Editor** → **Load from GitHub**
 2. URL：`https://raw.githubusercontent.com/tabcheng/jarvis-plugins/main/jarvis-github.json`
    （或 `jarvis-gcal.json`）
 3. Load 完之後，把 placeholder 全數 replace 成真 key（`github_credentials.api_key` / `gcal_credentials.api_key`）→ **Save**
+
+## 用法（Plugins：Import plugins → GitHub URL）
+
+1. TypingMind → Plugins → **Import plugins** → 貼 `https://github.com/tabcheng/jarvis-plugins`
+2. TypingMind 讀 repo root 的 **`plugin.json`** → 匯入 Jarvis GCal v17
+3. replace `__GCAL_KEY__` → 真 key → Save → **開新 chat**
+
+限制：TypingMind GitHub URL import 只讀 root `plugin.json`，所以 repo URL 對應嘅係 **GCal**；`jarvis-github.json` 繼續用上面 JSON Editor → Load from GitHub 方式。
+`plugin.json` 係 `jarvis-gcal.json` 嘅鏡像 → 改動時兩個檔要一齊改。
 
 ## 更新流程
 
