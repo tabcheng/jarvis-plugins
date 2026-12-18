@@ -40,7 +40,7 @@
                     "properties": {
                     }
                 },
-                "description": "Return current GitHub policy: allowedRepos, defaultBranch, allowWorkflowPaths, maxFileChars, maxWriteChars."
+                "description": "Return current GitHub policy: allowedRepos, defaultBranch, allowWorkflowPaths, maxFileChars, maxWriteChars, allowCreateRepo, createRepoPrefixes, createRepoPrivate."
             },
             "outputType": "respond_to_ai",
             "implementationType": "javascript"
@@ -513,8 +513,36 @@
             },
             "outputType": "respond_to_ai",
             "implementationType": "javascript"
+        },
+        {
+            "id": "b2222222-2222-4222-8222-222222222216",
+            "code": "async function gh_create_repo(...a){const N=['name','description'];const o={};for(const x of a){if(x&&typeof x==='object'&&!Array.isArray(x))Object.assign(o,x);}a.forEach((v,i)=>{if(typeof v==='string'&&o[N[i]]===undefined)o[N[i]]=v;});const b={};for(const k of N){if(o[k]!==undefined&&o[k]!==null&&o[k]!=='')b[k]=o[k];}const r=await fetch('https://seyjvjwbefhdkbxhpqsm.supabase.co/functions/v1/github/create-repo',{method:'POST',headers:{'x-api-key':'__GH_KEY__','Content-Type':'application/json'},body:JSON.stringify(b)});return await r.text();}",
+            "name": "Create repo",
+            "openaiSpec": {
+                "name": "gh_create_repo",
+                "type": "function",
+                "parameters": {
+                    "type": "object",
+                    "required": [
+                        "name"
+                    ],
+                    "properties": {
+                        "name": {
+                            "type": "string",
+                            "description": "new repo name; must start with jarvis- (e.g. jarvis-gcal-plugin)"
+                        },
+                        "description": {
+                            "type": "string",
+                            "description": "optional repo description"
+                        }
+                    }
+                },
+                "description": "Create a new PRIVATE repo under the token owner (POST /user/repos, auto_init=true). Gated server-side by github_policy.allowCreateRepo + createRepoPrefixes (jarvis-) + createRepoPrivate. The new repo is auto-added to github_policy.allowedRepos and the default branch is awaited; then use gh_put_file / gh_create_pr as usual. Requires PAT Administration: Read and write + All repositories."
+            },
+            "outputType": "respond_to_ai",
+            "implementationType": "javascript"
         }
     ],
-    "overviewMarkdown": "Jarvis GitHub plugin v1 → Supabase Edge Function github v1.\n\nRules enforced server-side:\n- Only repos in config.github_policy.allowedRepos\n- Direct writes to the default branch are BLOCKED (create branch → put-file → create-pr)\n- .github/workflows/* writes blocked\n- Every write is logged in audit_log\n\nSetup: replace __GH_KEY__ with github_credentials.api_key (row id=1).",
+    "overviewMarkdown": "Jarvis GitHub plugin v1 → Supabase Edge Function github v1 → v4 (16 functions).\n\nRules enforced server-side:\n- Only repos in config.github_policy.allowedRepos\n- Direct writes to the default branch are BLOCKED (create branch → put-file → create-pr)\n- .github/workflows/* writes blocked\n- Every write is logged in audit_log\n\nv4 addition: gh_create_repo (create private repo; name must start with jarvis-; auto-allowlisted).\n\nSetup: replace __GH_KEY__ with github_credentials.api_key (row id=1).",
     "authenticationType": "manual"
 }
