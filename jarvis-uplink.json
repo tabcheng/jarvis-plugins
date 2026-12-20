@@ -1,0 +1,87 @@
+{
+    "id": "new_plugin_id_up_0001",
+    "uuid": "c3333333-0000-4000-8000-000000000001",
+    "title": "Jarvis Uplink",
+    "syncedAt": "2026-12-21T00:00:00.000Z",
+    "createdAt": "2026-12-21T00:00:00.000Z",
+    "deletedAt": null,
+    "userSettings": null,
+    "pluginFunctions": [
+        {
+            "id": "c3333333-2222-4222-8222-222222222201",
+            "code": "async function uplink_list(...a){const N=['limit','q'];const o={};for(const x of a){if(x&&typeof x==='object'&&!Array.isArray(x))Object.assign(o,x);}a.forEach((v,i)=>{if(typeof v==='string'&&o[N[i]]===undefined)o[N[i]]=v;});const b={};for(const k of N){if(o[k]!==undefined&&o[k]!==null&&o[k]!=='')b[k]=o[k];}const r=await fetch('https://seyjvjwbefhdkbxhpqsm.supabase.co/functions/v1/uplink/api/list',{method:'POST',headers:{'x-internal-key':'__UPLINK_KEY__','Content-Type':'application/json'},body:JSON.stringify(b)});return await r.text();}",
+            "name": "Uplink list files",
+            "openaiSpec": {
+                "name": "uplink_list",
+                "type": "function",
+                "parameters": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                        "limit": {
+                            "type": "number",
+                            "description": "max files to return (1-50, default 20)"
+                        },
+                        "q": {
+                            "type": "string",
+                            "description": "optional search across ai_summary / merchant / filename / doc_type / receipt_no"
+                        }
+                    }
+                },
+                "description": "List Sir's uploaded files (active, not deleted) with metadata (doc_type, merchant, amount, currency, doc_date, status, ai_summary) plus monthly spend stats. Use to find a file by filename or content before linking/deleting."
+            },
+            "outputType": "respond_to_ai",
+            "implementationType": "javascript"
+        },
+        {
+            "id": "c3333333-2222-4222-8222-222222222202",
+            "code": "async function uplink_link(...a){const N=['id'];const o={};for(const x of a){if(x&&typeof x==='object'&&!Array.isArray(x))Object.assign(o,x);}a.forEach((v,i)=>{if(typeof v==='string'&&o[N[i]]===undefined)o[N[i]]=v;});const b={};for(const k of N){if(o[k]!==undefined&&o[k]!==null&&o[k]!=='')b[k]=o[k];}const r=await fetch('https://seyjvjwbefhdkbxhpqsm.supabase.co/functions/v1/uplink/api/link',{method:'POST',headers:{'x-internal-key':'__UPLINK_KEY__','Content-Type':'application/json'},body:JSON.stringify(b)});return await r.text();}",
+            "name": "Uplink signed link",
+            "openaiSpec": {
+                "name": "uplink_link",
+                "type": "function",
+                "parameters": {
+                    "type": "object",
+                    "required": [
+                        "id"
+                    ],
+                    "properties": {
+                        "id": {
+                            "type": "string",
+                            "description": "file id (from uplink_list)"
+                        }
+                    }
+                },
+                "description": "Return a short-lived signed download URL for one uploaded file (TTL between 60s and 86400s). Use to let Sir open/download a file."
+            },
+            "outputType": "respond_to_ai",
+            "implementationType": "javascript"
+        },
+        {
+            "id": "c3333333-2222-4222-8222-222222222203",
+            "code": "async function uplink_delete(...a){const N=['id'];const o={};for(const x of a){if(x&&typeof x==='object'&&!Array.isArray(x))Object.assign(o,x);}a.forEach((v,i)=>{if(typeof v==='string'&&o[N[i]]===undefined)o[N[i]]=v;});const b={};for(const k of N){if(o[k]!==undefined&&o[k]!==null&&o[k]!=='')b[k]=o[k];}const r=await fetch('https://seyjvjwbefhdkbxhpqsm.supabase.co/functions/v1/uplink/api/delete',{method:'POST',headers:{'x-internal-key':'__UPLINK_KEY__','Content-Type':'application/json'},body:JSON.stringify(b)});return await r.text();}",
+            "name": "Uplink delete file",
+            "openaiSpec": {
+                "name": "uplink_delete",
+                "type": "function",
+                "parameters": {
+                    "type": "object",
+                    "required": [
+                        "id"
+                    ],
+                    "properties": {
+                        "id": {
+                            "type": "string",
+                            "description": "file id (from uplink_list)"
+                        }
+                    }
+                },
+                "description": "Hard-delete one uploaded file: wipes DB content fields and removes the storage object. Irreversible — confirm with Sir before calling."
+            },
+            "outputType": "respond_to_ai",
+            "implementationType": "javascript"
+        }
+    ],
+    "overviewMarkdown": "Jarvis Uplink plugin → Supabase Edge Function uplink (v25). 3 functions: list / signed link / hard delete for Sir's uploaded files (bucket jarvis-files, private).\\n\\nAuth: x-internal-key header (server compares to config.uplink_internal_key).\\n\\nSetup: replace __UPLINK_KEY__ with the value of config.uplink_internal_key.",
+    "authenticationType": "manual"
+}
