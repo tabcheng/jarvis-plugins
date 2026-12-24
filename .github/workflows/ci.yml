@@ -22,6 +22,28 @@ jobs:
           for f in *.json; do
             node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));console.log(process.argv[1]+' OK')" "$f"
           done
+      - name: Plugin JSON schema check
+        run: |
+          node -e '
+          const fs=require("fs");let bad=0;
+          for(const f of fs.readdirSync(".").filter(x=>x.endsWith(".json"))){
+            const j=JSON.parse(fs.readFileSync(f,"utf8"));
+            const fns=j.pluginFunctions||[];
+            if(!fns.length){console.log(`::error file=${f}::no pluginFunctions`);bad++;continue;}
+            const seen=new Set();
+            for(const fn of fns){
+              const s=fn.openaiSpec||{};
+              if(!s.name){console.log(`::error file=${f}::missing openaiSpec.name`);bad++;continue;}
+              if(seen.has(s.name)){console.log(`::error file=${f}::duplicate ${s.name}`);bad++;}
+              seen.add(s.name);
+              if(!s.parameters||s.parameters.type!=="object"){console.log(`::error file=${f}::${s.name} parameters not object`);bad++;}
+              const m=(fn.code||"").match(/async function\s+([A-Za-z0-9_]+)/);
+              if(!m||m[1]!==s.name){console.log(`::error file=${f}::code name != openaiSpec.name (${s.name})`);bad++;}
+            }
+            console.log(`${f}: ${fns.length} functions OK`);
+          }
+          if(bad)process.exit(1);
+          '
       - name: Placeholder / secret scan
         run: |
           if grep -rInE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-[A-Za-z0-9]{20,}' . ; then
