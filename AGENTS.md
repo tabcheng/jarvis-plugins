@@ -1,13 +1,13 @@
 # AGENTS.md — jarvis-plugins
 
 > Public repo：TypingMind plugin JSON ＋ agent skills。**只放 placeholder，永不放假 key**。
-> last_reviewed: 2026-12-30 · owner: Sir
+> last_reviewed: 2026-12-31 · owner: Sir
 
 ## 內容
 - `jarvis-github.json` — Jarvis GitHub plugin v3（15 functions，`__GH_KEY__`）
 - `jarvis-gcal.json` — Jarvis GCal plugin v17（6 functions，`__GCAL_KEY__`；v17 = + recurrence）
 - `.agents/skills/jarvis-dev/SKILL.md` — 開發工作流 skill
-- `.agents/skills/transport-data/SKILL.md` — 香港交通數據（自家 Supabase fn ＋ gov MCP；2026-12-30 重建版）
+- `.agents/skills/transport-data/SKILL.md` — 香港交通數據（自家 Supabase fn ＋ gov MCP；**v3 2026-12-31**：補實際參數、MTR／GMB／fav_eta 清單、假期係表、config pointer）
 - `.agents/skills/commute-traffic/SKILL.md` — Sir 通勤交通（＋ 2026-12-30 實測補遺）
 
 ## NEVER
@@ -19,4 +19,4 @@
 - ALWAYS 開 PR 前讀本檔
 - ALWAYS 一個 plugin 一個檔：`jarvis-<name>.json`
 - ALWAYS 改完 plugin：TypingMind → Load from GitHub → 貼真 key → Save → 開新 chat
-- ALWAYS 改完 SKILL.md：TypingMind Skills 重新匯入（唯讀）
+- ALWAYS 改完 SKILL.md：TypingMind → Skills → Add skills → From GitHub URL，貼 **folder URL** `https://github.com/tabcheng/jarvis-plugins/tree/main/.agents/skills/<name>` → Save → 刪走舊版 → 開新 chat（2026-12-31 實測 OK；單一檔案 URL 未驗，zip 只作後備）
