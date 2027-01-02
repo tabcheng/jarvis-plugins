@@ -13,6 +13,12 @@ description: 「brief me／每日簡報」固定流程 — 查 L1 基建水位�
 3. **今日＋7 日 calendar**：**三個 calendar 全讀**（primary／家庭／Event）；Sir 出席由 creator／RSVP 判斷，唔係 organizer。
 4. **`audit_log` 7 日 error**。
 
+## 細節補充（Supabase pattern `2f6e592b`「定期 Brief me」）
+- 每次 brief 必跑：audit_log 7 日 error SQL（action ilike error／partial／fail，剔 _fix）。
+- filing watch 心跳：`config.invest_filing_watch_state.last_run`，> 35 日無跑要報。
+- AI Radar：L1 水位每次查；L3 大圖 168 小時（7 日）才掃。
+- 其他例外（例如 CAB 唔再報）睇 pattern 原文。**兩邊衝突以本 skill 為準。**
+
 ## 輸出格式
 - 時間一律 HKT（UTC+8）。
 - 家庭 calendar 每個 event 一行：時間｜事項｜creator｜Sir 出席？(是／未知)。未知 ≠ 出席，唔可以做時間錨點。
