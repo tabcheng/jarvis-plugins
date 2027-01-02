@@ -5,7 +5,7 @@ description: Sir 健身訓練（gym）流程 — 開課出處方（Day A／B／C
 
 # Fitness Coach（健身訓練）
 
-> 2027-01-02 建（v1）；2027-01-02 v1.1（review 補漏）。**規則同數值唔喺本檔抄**：`config.fitness`（goals／structure／constraints／routing）＋ `fitness_sop` 5 個 section ＋ pattern「健身訓練模式」＋ object `b242e8fd`（體格檔案）。本檔只寫步驟同次序。⏳ Review by 2027-06-23
+> 2027-01-02 建（v1）；v1.1（review 補漏）；v1.2（ramp 規則改「模式首次出現」、空殼警告字眼、閘門加「新拉扯」、餐單加乳清／肌酸除外、review 加熱量處方）。**規則同數值唔喺本檔抄**：`config.fitness`（goals／structure／constraints／routing）＋ `fitness_sop` 5 個 section ＋ pattern「健身訓練模式」＋ object `b242e8fd`（體格檔案）。本檔只寫步驟同次序。⏳ Review by 2027-06-23
 
 ## 幾時用
 - Sir 講：「gym」「去運動」「畀今日健身計劃我」「處方」「熱身完…」（報數）「收課／完」「體重／腰圍」「餐單／蛋白」
@@ -22,7 +22,7 @@ description: Sir 健身訓練（gym）流程 — 開課出處方（Day A／B／C
 - `progression_map` → 逐動作最新 baseline ＋ 下一個候選（**實數以佢為準**）
 - `warmup` → 熱身規格（RAMP-lite、ramp 級數、自檢閘門）
 - `addendum` → 固定約定（無痛回報、晨磅、中文名＋English＋cue）
-- ⚠️ objects 有 3 個舊 fitness_sop 鏡像但 body 空（`8fa7d1d9`／`10d7a5df`／`e283829c`）→ **一律讀 fitness_sop 表，唔好用 object 版**
+- ⚠️ objects 有 3 個舊 fitness_sop 鏡像（`8fa7d1d9`／`10d7a5df`／`e283829c`）只係 pointer、唔含內容 → **一律讀 fitness_sop 表，唔好用 object 版**
 
 **開課前 reconcile**：查最近 2–3 次可比較實績；最新一節係 Light／Modified 就向前追 normal baseline；正常／調節／更正 分開記。kg 記法分清楚：啞鈴每隻／槓鈴總重／同機加片。
 
@@ -31,8 +31,8 @@ description: Sir 健身訓練（gym）流程 — 開課出處方（Day A／B／C
 2. 每動作由 `progression_map` 攞「最新 baseline → 候選」；**一次只改一個主要 dose 變量**。
 3. 重量要係 gym 砌得到（20kg 槓＋片）；**冇 1.25kg 片 → 唔准出 122.5／74 呢類中間值**（2026-12 中過兩次）。
 4. 排序：硬拉一定先過引體（握力）同腿推（下肢）；被佔用只可以同臥推互換。
-5. 熱身（`warmup` v1.0）：RAMP-lite 7–9 分鐘；當課首個高負荷複合動作 3 級 ramp；其餘動作 **1–2 級 ramp 足夠**。**熱身組要寫入表**（2026-12-21 Sir 要求）。
-   閘門：熱身首組明顯沉重但無痛 → 全課工作重量或組數 **-1 級，唔取消訓練**；新尖銳痛／麻痺／無力 → 停該模式即時回報。
+5. 熱身（`warmup` v1.0）：RAMP-lite 7–9 分鐘；當課**每種動作模式首次出現**嘅動作 → 3 級 ramp（約 50／70–75／85–90% 工作重量 × 10／6／3）；同模式之後嘅動作 1–2 級；**禁止額外輕重量啟動組**。**熱身組要寫入表**（2026-12-21 Sir 要求）。
+   閘門：熱身首組明顯沉重但無痛 → 全課工作重量或組數 **-1 級，唔取消訓練**；新拉扯／尖銳痛／麻痺／無力 → 停該模式即時回報。
 6. 每動作要有：中文名＋English 原名＋1–2 句 cue（純文字，唔做圖）。
 7. 單車 8–12 分鐘列「可選」（conditioning）。
 8. 輸出 table：動作｜warm-up｜工作組×rep @kg｜目標 RIR｜休息｜cue／調節（休息睇 `fitness_sop.skill` Prescribe）。時間可縮放 Short／Standard／Extended。
@@ -59,12 +59,12 @@ description: Sir 健身訓練（gym）流程 — 開課出處方（Day A／B／C
 
 ## 5. 餐單（`nutrition_log`）
 - 欄：meal／meal_datetime／meal_type／foods／protein_g／calories／estimate_confidence。
-- 蛋白 1.6–2.2 g/kg/day，完整食物優先；kcal 分 Known／Estimated／Unknown。
+- 蛋白 1.6–2.2 g/kg/day，完整食物優先（乳清／肌酸除外，見 config.fitness）；kcal 分 Known／Estimated／Unknown。
 - 唔憑不足資料自動大幅減熱量。body／nutrition／心肺分開推論。
 
 ## 6. 每 4 週 Gym Coaching review
 - 睇：4 週逐動作進階／退回、A/B/C 組數同頻率、RIR 同痛症、body、nutrition。
-- 結論 → `fitness_sop.progression_map`；改 `config.fitness` 要先問 Sir；開 task／更新 gcal；唔自動加測試或提醒。
+- 結論 → `fitness_sop.progression_map`；改 `config.fitness` 要先問 Sir；開 task／更新 gcal；唔自動加測試／提醒／熱量處方。
 - block 記 Draft／Adopted／Retired（playbook §3）。
 
 ## 護欄
