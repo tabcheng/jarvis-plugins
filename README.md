@@ -20,6 +20,7 @@ TypingMind plugin JSON ＋ agent skills — **source of truth**（public；只�
 | `.agents/skills/invest-decision/SKILL.md` | `invest-decision` | 學費池投資決策流程 |
 | `.agents/skills/brief-me/SKILL.md` | `brief-me` | 每日簡報流程 |
 | `.agents/skills/fitness-coach/SKILL.md` | `fitness-coach` | 健身訓練流程（處方／收課／body／餐單／4 週 review） |
+| `.agents/skills/memory-lookup/SKILL.md` | `memory-lookup` | Jarvis 內部記憶檢索（Deep 檢索） |
 
 匯入：TypingMind → Skills → Add skills → From GitHub URL → 貼 **folder URL** `https://github.com/tabcheng/jarvis-plugins/tree/main/.agents/skills/<name>` → Save → 刪走舊版 → 開新 chat
 
