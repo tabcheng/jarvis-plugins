@@ -11,7 +11,7 @@
 - `.agents/skills/commute-traffic/SKILL.md` — Sir 通勤交通（＋ 2026-12-30 實測補遺）
 - `.agents/skills/invest-decision/SKILL.md` — 學費池投資決策流程（**2027-01-02 新增**；3 道 filter／盲估／memo／落單 checklist；數值 pointer 去 protocol object）
 - `.agents/skills/brief-me/SKILL.md` — 每日簡報流程（**2027-01-02 新增**；4 樣必查＋輸出格式＋通知紀律）
-- `.agents/skills/fitness-coach/SKILL.md` — 健身訓練流程（**2027-01-02 新增，同日 v1.1 review 修**；開課處方／收課 actual／body／餐單／4 週 review；規則 pointer 去 `config.fitness` ＋ `fitness_sop`）
+- `.agents/skills/fitness-coach/SKILL.md` — 健身訓練流程（**2027-01-02 新增，v1.2**；開課處方／收課 actual／body／餐單／4 週 review；規則 pointer 去 `config.fitness` ＋ `fitness_sop`）
 
 ## NEVER
 - NEVER 將真 key／token／secret 放入 repo（只可 `__GH_KEY__` / `__GCAL_KEY__` placeholder）
