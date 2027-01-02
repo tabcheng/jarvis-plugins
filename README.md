@@ -15,8 +15,13 @@ TypingMind plugin JSON ＋ agent skills — **source of truth**（public；只�
 | 路徑 | skill 名 | 用途 |
 |---|---|---|
 | `.agents/skills/jarvis-dev/SKILL.md` | `jarvis-dev` | Jarvis 開發／設計工作流 |
+| `.agents/skills/transport-data/SKILL.md` | `transport-data` | 香港交通數據（自家 fn ＋ gov MCP） |
+| `.agents/skills/commute-traffic/SKILL.md` | `commute-traffic` | Sir 通勤（大埔 ⇄ 尖沙咀） |
+| `.agents/skills/invest-decision/SKILL.md` | `invest-decision` | 學費池投資決策流程 |
+| `.agents/skills/brief-me/SKILL.md` | `brief-me` | 每日簡報流程 |
+| `.agents/skills/fitness-coach/SKILL.md` | `fitness-coach` | 健身訓練流程（處方／收課／body／餐單／4 週 review） |
 
-匯入：TypingMind → Skills → Import from GitHub → `https://github.com/tabcheng/jarvis-plugins`
+匯入：TypingMind → Skills → Add skills → From GitHub URL → 貼 **folder URL** `https://github.com/tabcheng/jarvis-plugins/tree/main/.agents/skills/<name>` → Save → 刪走舊版 → 開新 chat
 
 ## 用法（Plugins：Load from GitHub · JSON Editor）
 
